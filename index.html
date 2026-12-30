@@ -67,12 +67,20 @@ p{font-size:clamp(16px,2.3vw,23px);margin:0;max-width:760px;line-height:1.4}
 .big{font-size:clamp(52px,10vw,120px);color:var(--yellow);line-height:1}
 .err{background:#fff;color:var(--ink);border-radius:16px;padding:10px 16px}
 /* 쉬기 단추와 쉬기 판 */
-.recT{position:absolute;left:calc(100% + 4px);top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:6px;font-family:inherit;font-size:clamp(13px,calc(var(--u)*1.5),20px);color:#1b2a44;background:#fff;border:3px solid #ffd0dc;border-radius:999px;padding:4px 14px;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.12);cursor:pointer}.recT i{width:.8em;height:.8em;border-radius:50%;background:#c9ced8}.recT.on{background:#e03131;color:#fff;border-color:#fff}.recT.on i{background:#fff}
+.recT{position:relative;z-index:1;display:inline-flex;align-items:center;gap:.4em;font-family:inherit;font-size:clamp(18px,calc(var(--u)*2.5),34px);color:#1b2a44;background:#fff;border:5px solid #2b7be0;border-radius:999px;padding:clamp(6px,calc(var(--u)*.8),13px) clamp(16px,calc(var(--u)*2.2),32px);white-space:nowrap;box-shadow:0 6px 0 #1c5cb0,0 10px 18px rgba(0,0,0,.12);cursor:pointer}.recT i{width:.8em;height:.8em;border-radius:50%;background:#f03e3e}.recT.on{background:#e03131;color:#fff;border-color:#fff;box-shadow:0 4px 0 #8f1d1d}.recT.on i{background:#fff;box-shadow:none;animation:rb 1.2s infinite}
 @media(max-width:700px){.goWrap{flex-wrap:wrap}.goWrap::after{content:"";flex-basis:100%;order:8}.recT{position:static;transform:none;order:9;margin-top:6px}}
 @media(max-height:680px) and (min-aspect-ratio:1/1){.how b{font-size:1.05em!important;margin-bottom:.1em!important;padding:.05em .8em!important}#menu{gap:3px}}
-#recDot{position:fixed;right:14px;bottom:14px;z-index:12;background:#e03131;color:#fff;font-family:Jua,sans-serif;font-size:18px;padding:6px 14px;border-radius:999px;box-shadow:0 3px 0 rgba(0,0,0,.2);animation:rb 1.2s infinite}@keyframes rb{50%{opacity:.55}}
-#recBox{margin-top:14px;text-align:center}#recBox .recN{font-size:max(13px,calc(var(--u)*1.5));color:#2b3550;margin-top:8px;word-break:keep-all}
-#pauseBtn{position:fixed;left:12px;bottom:12px;z-index:12;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:var(--ink);font-size:20px;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+#optHint{display:none!important}
+.lic{display:inline-flex;width:1.05em;height:1.05em;margin-right:.25em;vertical-align:-.15em}.lic svg{width:100%;height:100%}
+.goWrap{gap:clamp(8px,calc(var(--u)*1.2),18px)}
+
+.how.mission{display:inline-block;background:#fff7fa;border:4px solid #f783ac;border-radius:999px;padding:.4em 1.8em .45em;box-shadow:0 5px 0 rgba(240,101,149,.35);line-height:1.55}.how.mission .msn{display:inline-block;background:linear-gradient(#ff6f91,#f03e6e);color:#fff;font-weight:inherit;border-radius:999px;padding:.05em .7em;margin-right:.25em;font-size:1.05em;vertical-align:.05em}.how.mission .mt{font-size:1.25em;color:#1b2a44}.how.mission em{font-style:normal;background:linear-gradient(transparent 55%,#ffe14d 55%,#ffe14d 92%,transparent 92%);padding:0 .1em}
+
+#recDot{position:fixed;right:14px;bottom:14px;z-index:12;background:#e03131;color:#fff;font-family:Jua,sans-serif;font-size:22px;border:3px solid #fff;padding:6px 14px;border-radius:999px;box-shadow:0 3px 0 rgba(0,0,0,.2);animation:rb 1.2s infinite}@keyframes rb{50%{opacity:.55}}
+#recBox{margin-top:14px;text-align:center}#recSave{background:#2b4c9b!important;color:#fff!important;border:4px solid #fff!important;box-shadow:0 4px 0 #1a2f63!important;font-size:clamp(17px,calc(var(--u)*2.1),28px)!important;padding:.35em 1.1em!important;border-radius:999px!important}#recBox .recN{font-size:max(13px,calc(var(--u)*1.5));color:#2b3550;margin-top:8px;word-break:keep-all}
+#homeBtn.ask{background:#ff3d7a;color:#fff}
+#homeBtn{position:fixed;left:132px;bottom:12px;z-index:12;height:52px;padding:0 16px;border-radius:999px;border:0;background:rgba(255,255,255,.92);color:var(--ink);font-family:Jua,sans-serif;font-size:19px;box-shadow:0 4px 0 rgba(0,0,0,.2);cursor:pointer}
+#pauseBtn{position:fixed;left:12px;bottom:12px;z-index:12;width:auto;padding:0 16px;font-family:Jua,sans-serif;height:52px;border-radius:999px;border:0;background:rgba(255,255,255,.9);color:var(--ink);font-size:20px;box-shadow:0 4px 0 rgba(0,0,0,.2)}
 #pause{background:rgba(10,30,60,.72)}
 #pause .box{background:#fff;color:var(--ink);border-radius:22px;padding:18px 22px;display:flex;flex-direction:column;gap:10px;align-items:stretch;min-width:min(320px,90vw)}
 #pause .box h2{margin:0;font-weight:400;font-size:28px}
@@ -153,7 +161,7 @@ h1,h2,p,.info p,.hintD,.how{text-wrap:balance}
 <div class="chip hidden" id="sc0"><i></i><span id="sc0t">0</span></div>
 <div class="chip hidden" id="sc1" style="--c:#2a6fdb"><i></i><span id="sc1t">0</span></div>
 <div id="ring" class="hidden"><b id="tm">60</b></div>
-<button id="pauseBtn" class="hidden" aria-label="잠깐 쉬기">❚❚</button>
+<button id="pauseBtn" class="hidden" aria-label="잠깐 쉬기">❚❚ <span>잠깐</span></button><button id="homeBtn" class="hidden" aria-label="처음 화면으로">⌂ <span>처음으로</span></button>
 
 <div class="page sky" id="menu">
   <div class="scene" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fc3f5"/><stop offset=".6" stop-color="#c9ecfb"/><stop offset="1" stop-color="#e9f7d6"/></linearGradient></defs>
@@ -166,16 +174,16 @@ h1,h2,p,.info p,.hintD,.how{text-wrap:balance}
   <img class="cf l" alt="" aria-hidden="true"><img class="cf r" alt="" aria-hidden="true">
   <div class="logoWrap"><svg class="spk a" viewBox="0 0 60 60" aria-hidden="true"><g stroke="#ffd23f" stroke-width="7" stroke-linecap="round"><path d="M30 6v14"/><path d="M8 26l12 5"/><path d="M52 26l-12 5"/></g></svg><canvas id="logo" width="220" height="220"></canvas><svg class="spk b" viewBox="0 0 60 60" aria-hidden="true"><g stroke="#ffd23f" stroke-width="7" stroke-linecap="round"><path d="M30 6v14"/><path d="M8 26l12 5"/><path d="M52 26l-12 5"/></g></svg></div>
   <h1 class="ttl"><span class="p">무궁화 꽃</span><span class="v">이 피었습니다</span></h1>
-  <p class="how"><b style="display:inline-block;background:#ff7a1a;color:#fff;font-weight:inherit;font-size:1.2em;padding:.15em .9em;border-radius:999px;margin-bottom:.3em;box-shadow:0 3px 0 rgba(0,0,0,.12)">발은 그 자리에, 몸만 신나게!</b><br>노래하는 동안 제자리에서 움직이면 무궁화에 다가가요.<br>「다!」 하고 꽃이 피면 얼음! 움직이면 무궁화에서 멀어져요.</p>
+  <p class="how mission"><b class="msn">미션!</b> <span class="mt">신나게 움직이다가</span><br><span class="mt">무궁화가 쳐다보면 <em>그 자리에서 얼음!</em></span></p>
   <div class="panelWrap"><svg class="pk a" viewBox="0 0 60 60" aria-hidden="true"><g stroke="#ff6f9c" stroke-width="6" stroke-linecap="round"><path d="M14 12l14 8"/><path d="M8 30h18"/><path d="M14 48l14-8"/></g></svg><div class="panel">
-    <span>누가</span><div class="seg" id="optTeam"><button class="on" data-v="0">우리 반 모두</button><button data-v="1">두 팀 대결</button></div>
+    <span><i class="lic"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.6" fill="#f03e5e"/><path d="M1.5 20c0-4 3-6.5 6.5-6.5s6.5 2.5 6.5 6.5z" fill="#f03e5e"/><circle cx="16.5" cy="9" r="3" fill="#ff8a9e"/><path d="M13 20c.3-3.4 2-5.3 4-5.3 2.8 0 5.3 2 5.5 5.3z" fill="#ff8a9e"/></svg></i>누가</span><div class="seg" id="optTeam"><button class="on" data-v="0">우리 반 모두</button><button data-v="1">두 팀 대결</button></div>
     <span id="nameL" class="hidden">팀 이름</span><div class="names hidden" id="names"><input id="n0" maxlength="7" value="공룡팀" aria-label="왼쪽 팀 이름"><b>vs</b><input id="n1" maxlength="7" value="로봇팀" aria-label="오른쪽 팀 이름"></div>
-    <span>소리</span><div class="seg" id="optV"><button class="on" data-v="0">노래</button><button data-v="1">말소리</button></div>
-    <span>단계</span><div class="seg" id="optLv"><button data-v="0">1단계</button><button class="on" data-v="1">2단계</button><button data-v="2">3단계</button></div>
-    <span>시간</span><div class="seg" id="optT"><button class="on" data-v="30">30초</button><button data-v="60">1분</button><button data-v="120">2분</button></div>
+    <span><i class="lic"><svg viewBox="0 0 24 24"><path d="M9 4l11-2v13.5a3 3 0 1 1-2-2.8V6.3l-7 1.3v10a3 3 0 1 1-2-2.8z" fill="#e64980"/></svg></i>소리</span><div class="seg" id="optV"><button class="on" data-v="0">노래</button><button data-v="1">말소리</button></div>
+    <span><i class="lic"><svg viewBox="0 0 24 24"><rect x="3" y="13" width="4.5" height="8" rx="1" fill="#f59f00"/><rect x="9.8" y="8" width="4.5" height="13" rx="1" fill="#f03e3e"/><rect x="16.5" y="3" width="4.5" height="18" rx="1" fill="#4c6ef5"/></svg></i>단계</span><div class="seg" id="optLv"><button data-v="0">1단계</button><button class="on" data-v="1">2단계</button><button data-v="2">3단계</button></div>
+    <span><i class="lic"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5" fill="#fff" stroke="#f03e3e" stroke-width="2.6"/><path d="M12 8.5V13l3 2" stroke="#1b2a44" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M3 6.5l3.5-3M21 6.5l-3.5-3" stroke="#f03e3e" stroke-width="2.6" stroke-linecap="round"/></svg></i>시간</span><div class="seg" id="optT"><button class="on" data-v="30">30초</button><button data-v="60">1분</button><button data-v="120">2분</button></div>
   </div><svg class="pk b" viewBox="0 0 60 60" aria-hidden="true"><g stroke="#ff6f9c" stroke-width="6" stroke-linecap="round"><path d="M14 12l14 8"/><path d="M8 30h18"/><path d="M14 48l14-8"/></g></svg></div>
   <p class="hintD" id="optHint"></p>
-  <div class="goWrap"><svg class="spk c" viewBox="0 0 60 60" aria-hidden="true"><g stroke="#ffd23f" stroke-width="7" stroke-linecap="round"><path d="M30 6v14"/><path d="M8 26l12 5"/><path d="M52 26l-12 5"/></g></svg><button class="go" id="go"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#ffe08a"/><path d="M16 12l12 8-12 8z" fill="#ff4f7b"/></svg>카메라 켜고 시작!</button><svg class="spk d" viewBox="0 0 60 60" aria-hidden="true"><g stroke="#ffd23f" stroke-width="7" stroke-linecap="round"><path d="M30 6v14"/><path d="M8 26l12 5"/><path d="M52 26l-12 5"/></g></svg><button class="recT" id="recT" aria-pressed="false"><i></i>녹화</button></div>
+  <div class="goWrap"><svg class="spk c" viewBox="0 0 60 60" aria-hidden="true"><g stroke="#ffd23f" stroke-width="7" stroke-linecap="round"><path d="M30 6v14"/><path d="M8 26l12 5"/><path d="M52 26l-12 5"/></g></svg><button class="go" id="go"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#ffe08a"/><path d="M16 12l12 8-12 8z" fill="#ff4f7b"/></svg>카메라 켜고 시작!</button><svg class="spk d" viewBox="0 0 60 60" aria-hidden="true"><g stroke="#ffd23f" stroke-width="7" stroke-linecap="round"><path d="M30 6v14"/><path d="M8 26l12 5"/><path d="M52 26l-12 5"/></g></svg><button class="recT" id="recT" aria-pressed="false"><i></i>녹화하기</button></div>
   <div class="info"><svg viewBox="0 0 64 56" aria-hidden="true"><path d="M22 4l10 9 10-9" stroke="#4a5670" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="4" y="13" width="56" height="38" rx="9" fill="#7ea7e8" stroke="#4a5670" stroke-width="4"/><rect x="11" y="20" width="42" height="24" rx="5" fill="#eaf2ff"/><path d="M28 26l9 6-9 6z" fill="#ff4f7b"/></svg>
     <p>교실 TV는 웹캠 앞 1~2m에서,<br>태블릿은 세워 두고 한 걸음 뒤에서 해요.</p></div>
   <div class="info cr">
@@ -460,8 +468,8 @@ const Game={
       if(s.flash>0){s.flash=Math.max(0,s.flash-dt*.8);X.fillStyle=`rgba(230,40,60,${.25*s.flash})`;X.fillRect(g.x0,0,rw,H)}
       if(this.ph==='watch'&&s.caught)txt('앗! 움직였어요',(g.x0+g.x1)/2,H*.62,R()*.06,'#fff')}
     mugung(fx,fy,fr,this.open,this.ph==='watch'?1:this.open,now);
-    const msg=this.ph==='song'?['살금살금','걸어가요!']:this.ph==='turn'?['꽃이 피었어요!']:this.ph==='watch'?['얼음!']:['다시','노래해요'];
-    banner(msg,fx,fy+fr*1.15+R()*.05,W*.5,Math.min(W*.05,H*.055,40),this.ph==='watch'?'#9fe7ff':'#fff');
+    const vm=Math.max(...this.S.map(q=>q.v||0)),msg=this.ph==='song'?(vm>.6?['신나게!','쑥쑥 가요!']:['신나게 움직일수록','빨리 가요!']):this.ph==='turn'?['꽃이 피었어요!']:this.ph==='watch'?['얼음!']:['다시','노래해요'];
+    if(!(this.ph==='watch'&&this.S.some(q=>q.caught)))banner(msg,fx,fy+fr*1.15+R()*.05,W*.5,Math.min(W*.05,H*.055,40),this.ph==='watch'?'#9fe7ff':'#fff');
     if(this.photo&&this.photoT>0){this.photoT-=dt;const w=Math.min(W*.42,460),h=w*this.photo.height/this.photo.width;X.save();X.globalAlpha=clamp(this.photoT*2,0,1);X.translate(W/2,H*.62);X.rotate(-.04);
       X.fillStyle='#fff';X.fillRect(-w/2-12,-h/2-12,w+24,h+60);X.drawImage(this.photo,-w/2,-h/2,w,h);X.restore();X.save();X.globalAlpha=clamp(this.photoT*2,0,1);txt('빨간 곳이 움직였어요!',W/2+8,H*.62+h/2+22,Math.min(26,w*.07),'#d62839',false);X.restore()}}
 };
@@ -479,8 +487,8 @@ function say(x,y,s){pops.push({x,y,t:1.1,s})}
 function confetti(x,y,n){for(let i=0;i<n;i++){const a=Math.random()*7,s=100+Math.random()*300;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-120,life:1,c:CONF[ri(5)],r:3+Math.random()*5})}}
 const PAGES=['menu','result','pause'];
 function show(id){PAGES.forEach(p=>el(p).classList.toggle('hidden',p!==id))}
-function hud(on){['sc0','ring','pauseBtn'].forEach(i=>el(i).classList.toggle('hidden',!on));score()}
-function toCount(){el('recBox').classList.add('hidden');Rec.start();mode='count';countT=3.99;show(null);hud(false);el('pauseBtn').classList.remove('hidden');sc=[0,0];Game.init();hush()}
+function hud(on){['sc0','ring','pauseBtn','homeBtn'].forEach(i=>el(i).classList.toggle('hidden',!on));score()}
+function toCount(){el('recBox').classList.add('hidden');Rec.start();mode='count';countT=3.99;show(null);hud(false);el('pauseBtn').classList.remove('hidden');el('homeBtn').classList.remove('hidden');sc=[0,0];Game.init();hush()}
 function begin(){mode='play';tStart=performance.now();hud(true);Game.newSong();Synth.seq([523,659,784,1046],.1,'triangle',.14)}
 function finish(){hush();Rec.stop();mode='result';hud(false);
   if(team){el('resH').textContent=sc[0]===sc[1]?'비겼어요! 모두 최고!':TN[sc[0]>sc[1]?0:1]+' 승리!';el('resN').textContent=sc[0]+' : '+sc[1];el('resM').innerHTML=`${TN[0]} ${sc[0]}번, ${TN[1]} ${sc[1]}번<br>무궁화를 터치했어요!`}
@@ -493,7 +501,7 @@ function voiceWake(){try{if(window.speechSynthesis){const u=new SpeechSynthesisU
 el('go').onclick=async()=>{Synth.wake();voiceWake();audioWake();try{if(!camOK)await Eye.open();el('err').classList.add('hidden');toCount()}catch(e){el('err').classList.remove('hidden');
   el('errT').innerHTML='카메라를 켤 수 없어요.<br>주소창의 카메라 아이콘에서 「허용」을 눌러 주세요.<br>카메라가 없으면 손가락이나 마우스로도 할 수 있어요.'}};
 el('noCam').onclick=()=>{Synth.wake();voiceWake();audioWake();toCount()};el('again').onclick=()=>{Synth.wake();voiceWake();audioWake();toCount()};el('toMenu').onclick=toMenu;
-el('pauseBtn').onclick=pause;el('recSave').onclick=()=>Rec.save();if(!Rec.ok())el('recT').classList.add('hidden');el('recT').onclick=()=>{opt.rec=opt.rec?0:1;const t=el('recT');t.classList.toggle('on',!!opt.rec);t.setAttribute('aria-pressed',opt.rec?'true':'false');t.lastChild.textContent=opt.rec?'녹화 켜짐':'녹화'};el('resume').onclick=resume;el('quit').onclick=toMenu;
+el('pauseBtn').onclick=pause;let homeT=0;el('homeBtn').onclick=()=>{const b=el('homeBtn');if(performance.now()-homeT<3000){homeT=0;b.lastChild.textContent='처음으로';b.classList.remove('ask');toMenu();return}homeT=performance.now();b.lastChild.textContent='한 번 더 누르면 처음으로';b.classList.add('ask');setTimeout(()=>{if(performance.now()-homeT>=2900){b.lastChild.textContent='처음으로';b.classList.remove('ask')}},3000)};el('recSave').onclick=()=>Rec.save();if(!Rec.ok())el('recT').classList.add('hidden');el('recT').onclick=()=>{opt.rec=opt.rec?0:1;const t=el('recT');t.classList.toggle('on',!!opt.rec);t.setAttribute('aria-pressed',opt.rec?'true':'false');t.lastChild.textContent=opt.rec?'녹화 켜짐':'녹화하기'};el('resume').onclick=resume;el('quit').onclick=toMenu;
 el('snd').onclick=()=>{opt.sound=!opt.sound;if(!opt.sound)hush();el('snd').textContent=opt.sound?'소리 켜짐':'소리 꺼짐'};
 const de=document.documentElement;if(!(document.fullscreenEnabled||document.webkitFullscreenEnabled))el('fs').classList.add('hidden');
 el('fs').onclick=()=>{try{if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document);else(de.requestFullscreen||de.webkitRequestFullscreen).call(de)}catch(e){}};
